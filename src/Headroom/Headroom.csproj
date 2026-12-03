@@ -12,7 +12,10 @@
     <RootNamespace>Headroom</RootNamespace>
     <Version>1.0.0</Version>
     <Product>Headroom</Product>
-    <Company>Headroom</Company>
+    <Company>AMO</Company>
+    <Authors>AMO</Authors>
+    <Copyright>© 2026 AMO</Copyright>
+    <RepositoryUrl>https://github.com/AMOvx/Headroom</RepositoryUrl>
     <Description>Headroom - headphone audio command center</Description>
     <ApplicationIcon>..\..\assets\headroom.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>

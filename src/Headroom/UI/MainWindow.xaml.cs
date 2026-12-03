@@ -46,7 +46,7 @@ namespace Headroom.UI
             SetAutoFix.IsChecked = cfg.AutoFixOnLaunch; SetTray.IsChecked = cfg.CloseToTray;
             WidthS.Value = cfg.Width; VolS.Value = cfg.Volume;
             (cfg.Mode == "stereo" ? ModeStereo : ModeSurround).IsChecked = true;
-            AboutText.Text = $"Headroom v{Installer.Version} · {Paths.Exe}";
+            AboutText.Text = $"Headroom v{Installer.Version} · made by AMO · github.com/AMOvx/Headroom";
             Radar.SpeakerClicked += async ch => { await EnsureEngine(); engine.Test(ch); };
             fast.Tick += (_, _) => FastTick();
             slow.Tick += async (_, _) => await SlowTick();

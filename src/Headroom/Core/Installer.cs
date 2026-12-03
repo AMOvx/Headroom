@@ -71,11 +71,12 @@ namespace Headroom.Core
             using var k = Registry.LocalMachine.CreateSubKey(ArpKey);
             k.SetValue("DisplayName", "Headroom");
             k.SetValue("DisplayVersion", Version);
-            k.SetValue("Publisher", "Headroom");
+            k.SetValue("Publisher", "AMO");
             k.SetValue("DisplayIcon", exe + ",0");
             k.SetValue("InstallLocation", dir);
             k.SetValue("UninstallString", $"\"{exe}\" --uninstall");
-            k.SetValue("URLInfoAbout", "https://github.com/");
+            k.SetValue("URLInfoAbout", "https://github.com/AMOvx/Headroom");
+            k.SetValue("HelpLink", "https://github.com/AMOvx/Headroom");
             k.SetValue("NoModify", 1, RegistryValueKind.DWord);
             k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
             k.SetValue("EstimatedSize", (int)(new FileInfo(exe).Length / 1024), RegistryValueKind.DWord);

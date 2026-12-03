@@ -27,4 +27,6 @@ Real virtual 7.1 for any headphones, game chat that stays in full stereo, and an
 ./build.ps1    # needs .NET 9 SDK -> dist/HeadroomSetup.exe
 ```
 
+<p align="center">Made by <b>AMO</b></p>
+
 <sub>Uses <a href="https://github.com/naudio/NAudio">NAudio</a> (MIT). <a href="https://vb-audio.com/Cable/">VB-CABLE</a> © VB-Audio Software is downloaded from vb-audio.com during setup, not redistributed.</sub>

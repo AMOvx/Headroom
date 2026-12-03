@@ -26,7 +26,7 @@ namespace Headroom.UI
         public SetupWindow()
         {
             InitializeComponent();
-            VersionText.Text = "v" + Installer.Version + "  ·  setup";
+            VersionText.Text = "v" + Installer.Version + "  ·  by AMO";
             DirBox.Text = Paths.InstallDir;
             Pulse(DetectPulse);
             ShowPage(0);

@@ -1,4 +1,4 @@
-﻿Headroom uses NAudio (https://github.com/naudio/NAudio), licensed under the MIT License:
+﻿Headroom (c) 2026 AMO uses NAudio (https://github.com/naudio/NAudio), licensed under the MIT License:
 
 Copyright (c) Mark Heath and NAudio contributors
 
