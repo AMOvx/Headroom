@@ -65,7 +65,7 @@ namespace Headroom.UI
                 foreach (var c in easy) try { Paths.Write("auto-fix: " + await c.Fix()); } catch { }
                 if (easy.Count > 0) await RefreshAll(false);
             }
-            if (cfg.EngineOnLaunch && Hp?.StereoId != null) await StartEngine();
+            if ((cfg.EngineOnLaunch || Environment.GetCommandLineArgs().Contains("--engine")) && Hp?.StereoId != null) await StartEngine();
             loading = false;
             fast.Start(); slow.Start(); mix.Start();
             kick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
@@ -106,7 +106,7 @@ namespace Headroom.UI
             {
                 var bad = new[] { s.DefIn, s.DefCommIn }.Select(s.Get).FirstOrDefault(e => e != null && (e.IsCable || (e.Transport == Transport.BluetoothHandsFree && hf.Any(d => !d.Enabled))));
                 if (bad != null && s.BestMic != null) { Policy.SetDefault(s.BestMic.Id); Toast($"Guard: default mic switched back from '{bad.Name}' to '{s.BestMic.Name}'."); Paths.Write("guard mic " + bad.Name); }
-                if (!engine.Running && s.Get(s.DefOut)?.IsCable == true && h?.StereoId != null) { Policy.SetDefault(h.StereoId); Toast("Guard: sound was going into the cable while the engine was off. Fixed."); }
+                if (!engine.Running && s.Get(s.DefOut)?.IsCable == true && h?.StereoId != null) { Policy.SetDefault(h.StereoId); Toast("Sound was going into the cable with the engine off (silence). No need to pick the cable yourself: press Start 7.1 and Headroom routes it."); }
             }
             if (!engine.Running && cfg.EngineOnLaunch && h?.StereoId != null && !loading && scan.Headphones.Count == 0) await StartEngine();
             var changed = string.Join("|", s.Endpoints.Select(e => e.Id)) != string.Join("|", scan.Endpoints.Select(e => e.Id)) || s.DefOut != scan.DefOut || s.DefCommIn != scan.DefCommIn;
@@ -270,7 +270,10 @@ namespace Headroom.UI
                 Policy.SetDefault(scan.CableIn.Id, 0, 1);
                 inDev = en.GetDevice(scan.CableOut.Id);
             }
-            bool ok = await Task.Run(() => engine.Start(outDev, inDev));
+            // Start on THIS thread: Core Audio objects belong to the thread that created them.
+            // Passing them to a worker thread is what caused "Specified cast is not valid".
+            bool ok = engine.Start(outDev, inDev);
+            Paths.Write($"ui engine start ok={ok} in={engine.InChannels} err='{engine.Error}'");
             if (!ok)
             {
                 if (inDev != null) Policy.SetDefault(h.StereoId, 0, 1);
