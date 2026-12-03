@@ -1,0 +1,77 @@
+{
+  "_comment": "Headphone tuning database. 'match' = case-insensitive regexes against the Windows device name. 'correction' is applied under every preset. Bands: type peak|lowshelf|highshelf, f (Hz), g (dB), q.",
+  "presets": {
+    "competitive": {"label": "Competitive", "desc": "Footsteps, reloads and gear sounds pushed forward; boom tamed.",
+      "bands": [{"type": "lowshelf", "f": 110, "g": -3.0, "q": 0.7}, {"type": "peak", "f": 260, "g": -2.0, "q": 1.0},
+                {"type": "peak", "f": 2900, "g": 3.0, "q": 1.2}, {"type": "peak", "f": 5200, "g": 2.0, "q": 2.0},
+                {"type": "highshelf", "f": 10000, "g": 1.0, "q": 0.7}]},
+    "immersive": {"label": "Immersive", "desc": "Cinematic weight and air for campaign and single-player.",
+      "bands": [{"type": "lowshelf", "f": 70, "g": 3.0, "q": 0.7}, {"type": "peak", "f": 3200, "g": 1.5, "q": 1.0},
+                {"type": "highshelf", "f": 9000, "g": 1.5, "q": 0.7}]},
+    "voice": {"label": "Voice Clarity", "desc": "Friends on Discord cut through explosions.",
+      "bands": [{"type": "lowshelf", "f": 160, "g": -3.0, "q": 0.7}, {"type": "peak", "f": 1800, "g": 2.0, "q": 1.0},
+                {"type": "peak", "f": 3400, "g": 2.5, "q": 1.2}]},
+    "music": {"label": "Reference", "desc": "Headphone correction only. Clean and neutral.", "bands": []}
+  },
+  "headphones": [
+    {
+      "id": "ugreen-max5c",
+      "match": ["hitune\\s*max\\s*5c", "max\\s*5c"],
+      "brand": "UGREEN", "model": "HiTune Max5c", "tier": "tuned",
+      "specs": "40 mm dynamic drivers - 32 ohm - Bluetooth 5.4 - LDAC / AAC / SBC - hybrid ANC",
+      "le_audio": false,
+      "correction": [
+        {"type": "lowshelf", "f": 45, "g": 2.5, "q": 0.7},
+        {"type": "peak", "f": 180, "g": -1.0, "q": 0.9},
+        {"type": "peak", "f": 6500, "g": -1.5, "q": 3.0},
+        {"type": "highshelf", "f": 12000, "g": 1.0, "q": 0.7}
+      ],
+      "default_preset": "competitive",
+      "tips": [
+        "Its microphone only works over Bluetooth Hands-Free (8-16 kHz mono). Use the laptop mic and keep the headset in Stereo (LDAC/AAC).",
+        "Turn ANC on in loud rooms, and Ambient off. Ambient mode adds hiss under quiet footsteps.",
+        "If you use the cable: wired mode skips Bluetooth latency entirely and is best for ranked."
+      ]
+    },
+    {
+      "id": "jbl-tune",
+      "match": ["jbl\\s*tune", "jbl\\s*t\\d{3}", "tune\\s*\\d{3}\\s*bt", "jbl\\s*live\\s*\\d{3}"],
+      "brand": "JBL", "model": "Tune / Live series", "tier": "tuned",
+      "specs": "Pure Bass tuning - Bluetooth 5.x - SBC/AAC",
+      "le_audio": false,
+      "correction": [
+        {"type": "lowshelf", "f": 105, "g": -3.5, "q": 0.7},
+        {"type": "peak", "f": 320, "g": -1.5, "q": 1.0},
+        {"type": "peak", "f": 2600, "g": 2.0, "q": 1.4},
+        {"type": "highshelf", "f": 9000, "g": 2.0, "q": 0.7}
+      ],
+      "default_preset": "competitive",
+      "tips": [
+        "JBL 'Pure Bass' hides footsteps. The correction cuts the boom so mids come through.",
+        "No LE Audio, so the headset mic always forces Hands-Free mode. Use any other mic for Discord and the game.",
+        "In the JBL Headphones app, set the EQ to flat so Headroom's tuning isn't doubled."
+      ]
+    },
+    {
+      "id": "sony-1000x",
+      "match": ["wh-1000xm\\d", "wf-1000xm\\d", "ult\\s*wear"],
+      "brand": "Sony", "model": "1000X / ULT", "tier": "tuned", "le_audio": false,
+      "correction": [{"type": "lowshelf", "f": 105, "g": -2.5, "q": 0.7}, {"type": "peak", "f": 3000, "g": 2.0, "q": 1.2}],
+      "default_preset": "competitive",
+      "tips": ["Turn off DSEE / 360 Reality Audio in Sony Connect so they don't stack with Headroom."]
+    },
+    {
+      "id": "airpods",
+      "match": ["airpods"],
+      "brand": "Apple", "model": "AirPods", "tier": "tuned", "le_audio": false,
+      "correction": [{"type": "lowshelf", "f": 90, "g": 1.5, "q": 0.7}, {"type": "peak", "f": 2800, "g": 1.0, "q": 1.2}],
+      "default_preset": "competitive",
+      "tips": ["Windows only gets SBC/AAC from AirPods. Stereo mode + another mic is mandatory."]
+    }
+  ],
+  "generic": {
+    "id": "generic", "brand": "", "model": "", "tier": "generic", "le_audio": null,
+    "correction": [], "default_preset": "competitive",
+    "tips": ["No specific tuning for this model yet. Universal presets and the 7.1 engine still apply."]
+  }
+}

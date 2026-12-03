@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headroom Guide</title>
+<style>
+:root{--bg:#030405;--panel:#0a0b0d;--line:#1b1e23;--line2:#2a2e35;--text:#f4f5f7;--muted:#7f8691;--lime:#c6ff3d;--cyan:#3de1ff;--warn:#ffb23d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+a{color:var(--cyan)}
+code,kbd,.mono{font-family:"Cascadia Mono",Consolas,monospace;font-size:.88em}
+code{background:#111317;border:1px solid var(--line2);padding:1px 6px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(3,4,5,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px;overflow-x:auto}
+nav b{letter-spacing:.3em;font-size:14px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}nav a:hover{color:var(--text)}
+.hero{position:relative;padding:90px 0 70px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}
+.eyebrow{color:var(--lime);font-size:12px;letter-spacing:.25em;font-weight:600}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.04;letter-spacing:-.02em;margin:12px 0 18px}
+h2{font-size:30px;letter-spacing:-.01em;margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+.lead{color:#c3c9d2;font-size:19px;max-width:620px}
+.logo{width:100%;filter:drop-shadow(0 0 60px rgba(255,255,255,.12))}
+.logo path{animation:pulse 2.8s ease-in-out infinite}
+.logo path:nth-child(2){animation-delay:.35s}.logo path:nth-child(3){animation-delay:.7s}.logo path:nth-child(4){animation-delay:1.05s}
+@keyframes pulse{50%{opacity:.35}}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sub{color:var(--muted);margin-bottom:28px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card p{color:#b8bfc9}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.step:before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--lime);color:var(--lime);font-weight:700;box-shadow:0 0 24px -8px var(--lime)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.15em;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);margin-bottom:10px}
+.tag.lime{border-color:rgba(198,255,61,.5);color:var(--lime)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
+.flow span{background:#0d0f12;border:1px solid var(--line2);border-radius:10px;padding:8px 12px;font-size:14px}
+.flow i{color:var(--lime);font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;letter-spacing:.15em;font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600}
+.warn{border-color:rgba(255,178,61,.45)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{color:#b8bfc9;margin-top:10px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.logo{max-width:180px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b><svg width="26" height="26" viewBox="0 0 512 512"><use href="#mark"/></svg>HEADROOM</b>
+  <a href="#start">Quick start</a><a href="#features">Features</a><a href="#games">Discord &amp; games</a>
+  <a href="#doctor">Doctor</a><a href="#faq">FAQ</a>
+</div></nav>
+
+<header class="hero">
+  <canvas id="waves"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">THE HEADROOM GUIDE</div>
+      <h1>Make any headphones sound expensive.</h1>
+      <p class="lead">Real virtual 7.1, game chat that never drops to phone-call quality, and control over every app's sound. This page explains what Headroom does and how to get the most out of it.</p>
+    </div>
+    <svg class="logo" viewBox="0 0 512 512">
+      <defs><g id="mark"><rect width="512" height="512" rx="112" fill="#000"/><rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#1d2127" stroke-width="6"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round" transform="translate(-70 -6)">
+        <path d="M214 168 C236 92 362 66 404 150 C440 222 404 282 364 322 C334 352 340 404 304 434 C272 460 230 446 226 412" stroke-width="13"/>
+        <path d="M214 168 C236 92 362 66 404 150 C440 222 404 282 364 322 C334 352 340 404 304 434 C272 460 230 446 226 412" transform="translate(300 262) scale(.75) translate(-300 -262)" stroke-width="17.3" opacity=".8"/>
+        <path d="M214 168 C236 92 362 66 404 150 C440 222 404 282 364 322 C334 352 340 404 304 434 C272 460 230 446 226 412" transform="translate(300 262) scale(.51) translate(-300 -262)" stroke-width="25.5" opacity=".6"/>
+        <path d="M214 168 C236 92 362 66 404 150 C440 222 404 282 364 322 C334 352 340 404 304 434 C272 460 230 446 226 412" transform="translate(300 262) scale(.28) translate(-300 -262)" stroke-width="46.4" opacity=".4"/>
+        <circle cx="300" cy="262" r="10" fill="#fff"/></g></g></defs>
+      <use href="#mark"/>
+    </svg>
+  </div>
+</header>
+
+<section id="start"><div class="wrap">
+  <h2>Quick start</h2>
+  <p class="sub">Three minutes from install to 7.1 in-game.</p>
+  <div class="steps">
+    <div class="step"><div><h3>Connect your headphones</h3><p class="sub" style="margin:0">Bluetooth or USB. Headroom reads the real brand and model from Windows and loads a tuned profile if it knows them. UGREEN HiTune Max5c, JBL Tune/Live, Sony 1000X and AirPods are tuned; every other model gets the universal profile.</p></div></div>
+    <div class="step"><div><h3>Press <b>Fix game chat</b> on Home</h3><p class="sub" style="margin:0">Approve one Windows prompt. Your headset is now locked to high-quality stereo, and your voice goes through your laptop or USB mic.</p></div></div>
+    <div class="step"><div><h3>Press <b>Start 7.1</b></h3><p class="sub" style="margin:0">Games now see a real 7.1 speaker system. In the game, set the audio mix to <b>Home Theater / 7.1 / Surround</b>.</p></div></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>What every feature does</h2>
+  <p class="sub">Basic mode shows the big buttons. Switch on <b>Advanced</b> in the sidebar for the radar, EQ and HRTF models.</p>
+  <div class="grid">
+    <div class="card"><span class="tag lime">BASIC</span><h3>Game Chat Fix</h3>
+      <p>Classic Bluetooth can't play high-quality stereo <i>and</i> use the headset mic at the same time. When Discord or a game opens that mic, Windows switches everything to the <b>Hands-Free</b> profile: mono, 8–16 kHz, phone-call quality. Headroom disables Hands-Free for <b>that headset only</b>, so nothing can switch it, and makes a separate mic your default. It's fully reversible with <b>Undo</b>.</p></div>
+    <div class="card"><span class="tag lime">BASIC</span><h3>7.1 Surround</h3>
+      <p>VB-CABLE gives Windows a 7.1 device, so games output 8 real channels. Headroom captures them and runs each speaker through an <b>HRTF</b>, a filter that recreates how your head and ears hear sound from that direction, then plays the result on your headphones.</p>
+      <div class="flow"><span>Game</span><i>→</i><span>VB-CABLE 7.1</span><i>→</i><span>Headroom HRTF + EQ</span><i>→</i><span>Headphones</span></div></div>
+    <div class="card"><span class="tag">ADVANCED</span><h3>HRTF models</h3>
+      <p><b>Arena</b>: dry, sharpest positioning, best for ranked. <b>Studio</b>: small room, natural. <b>Cinema</b>: big and wide for campaigns and films. <b>Anechoic</b>: no room at all. All four are built in, generated from an acoustic head model, so nothing needs downloading. You can also import community <b>HeSuVi</b> 14-channel HRIRs: <i>Surround → Import…</i></p></div>
+    <div class="card"><span class="tag">ADVANCED</span><h3>Sound radar</h3>
+      <p>Shows where sound energy is coming from, live. Click any speaker to play a test burst from it, or run a <b>Speaker sweep</b> to hear sound travel around your head. If the back speakers sound like they're behind you, the HRTF is working.</p></div>
+    <div class="card"><span class="tag lime">BASIC</span><h3>Sound signatures</h3>
+      <p><b>Competitive</b> brings footsteps and reloads forward. <b>Immersive</b> adds weight and air. <b>Voice Clarity</b> makes friends cut through explosions. <b>Reference</b> is neutral. Each one sits on top of the correction curve for your exact headphone model. In Advanced you also get <b>Bass</b>, <b>Footsteps</b> and <b>Air</b> sliders with a live response graph.</p></div>
+    <div class="card"><span class="tag lime">BASIC</span><h3>Mixer</h3>
+      <p>Every output and input device, and every app on it: volume, mute and live meters. Input devices list the apps using your mic, so you can set Discord's mic level separately from the game's.</p></div>
+  </div>
+</div></section>
+
+<section id="games"><div class="wrap">
+  <h2>Discord &amp; game settings</h2>
+  <p class="sub">Set these once.</p>
+  <div class="grid">
+    <div class="card"><h3>Discord → Voice &amp; Video</h3><p>
+      <b>Input device:</b> your laptop or USB mic. Never the headset "Hands-Free" mic.<br>
+      <b>Output device:</b> <code>Default</code>.<br>
+      <b>Attenuation:</b> 0%. Otherwise Discord lowers your game volume whenever someone talks.<br>
+      <b>Krisp noise suppression:</b> on. It removes laptop fan and keyboard noise.</p></div>
+    <div class="card"><h3>Call of Duty / any game</h3><p>
+      <b>Audio mix:</b> Home Theater / 7.1 / Surround while the engine runs.<br>
+      <b>Voice chat output:</b> Default System Device.<br>
+      <b>Voice chat mic:</b> the same mic as Discord.<br>
+      Turn off in-game "3D audio", "headphone mode" or bass boost. Don't stack spatial effects.</p></div>
+    <div class="card warn"><h3>Turn these off</h3><p>THX Spatial, SteelSeries Sonar, Nahimic, Dolby Atmos for Headphones and Windows Sonic all do their own virtualization. Running them on top of Headroom smears positioning. The Doctor warns you when it finds one.</p></div>
+  </div>
+</div></section>
+
+<section id="doctor"><div class="wrap">
+  <h2>The Doctor: problems it fixes itself</h2>
+  <p class="sub">Every check has a one-click repair. <b>Fix everything</b> runs them all, and fixes that need admin rights share a single Windows prompt. With <b>Guard</b> turned on (Settings), the most common ones are fixed in the background as soon as they happen.</p>
+  <table>
+    <tr><th>CHECK</th><th>WHAT GOES WRONG</th><th>WHAT HEADROOM DOES</th></tr>
+    <tr><td>Default microphone</td><td>VB-CABLE's installer makes <b>CABLE Output</b> your default mic, so Discord hears nothing. Or the Hands-Free mic is the default and drags your headset to mono.</td><td>Switches every mic role back to your real mic. Guard keeps it that way.</td></tr>
+    <tr><td>Hands-Free trap</td><td>Any app opening the headset mic drops all audio to phone quality.</td><td>Disables Hands-Free for that headset only (admin, reversible).</td></tr>
+    <tr><td>Default output</td><td>Sound goes into the cable while the engine is off, so everything is silent. Or another spatializer is the default.</td><td>Sends sound back to your headphones.</td></tr>
+    <tr><td>VB-CABLE driver</td><td>Not installed, or a broken install.</td><td>Downloads it from vb-audio.com, installs it, and repairs the defaults its installer changed. <i>Reinstall VB-CABLE</i> does a clean remove and reinstall.</td></tr>
+    <tr><td>VB-CABLE devices</td><td>Driver present but devices disabled or missing.</td><td>Re-enables them, or restarts the Windows Audio services. If that isn't enough, it asks for a reboot.</td></tr>
+    <tr><td>Cable 7.1 format</td><td>Cable left in stereo or at 44.1 kHz, so games only output 2 channels.</td><td>Forces 8 channels at 48 kHz.</td></tr>
+    <tr><td>Headphone volume</td><td>Headset muted or at 0% in Windows.</td><td>Unmutes and sets it to 60%.</td></tr>
+    <tr><td>Windows ducking</td><td>Windows cuts game volume by 80% during "communications".</td><td>Turns ducking off.</td></tr>
+  </table>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Can my Bluetooth headset's own mic sound good while I hear stereo?</summary><p>Not on classic Bluetooth. That's a limit of the Bluetooth standard, not of Windows or Headroom. Only <b>LE Audio</b> headsets (Windows 11 24H2+) can do both. Use any other mic: the laptop's built-in mic, a USB mic, or the cable if your headset has a wired mode with a mic.</p></details>
+  <details><summary>How much delay does the 7.1 engine add?</summary><p>About 25–40 ms of buffering on top of Bluetooth's own delay (around 80 ms with LDAC). The CPU cost is tiny, well under one core. For the lowest latency in ranked play, a wired connection is still best.</p></details>
+  <details><summary>How do I put everything back to normal?</summary><p><b>Home → Restore everything</b>, or <b>Settings → Restore everything</b>. It stops the engine, re-enables Hands-Free, restores ducking, resets the cable format and puts your default devices back. Uninstalling does the same automatically.</p></details>
+  <details><summary>Does it work with other headphones?</summary><p>Yes, with any Bluetooth, USB or wired headphones. Known models get a tuned correction curve. Everything else gets the universal presets and the full 7.1 engine.</p></details>
+  <details><summary>Where are my settings and logs?</summary><p><code>%AppData%\Headroom</code>: <code>settings.json</code>, <code>headroom.log</code>, and the <code>models</code> folder for imported HRIRs.</p></details>
+  <details><summary>Why do I see a Windows security prompt during setup?</summary><p>Installing a driver (VB-CABLE) always needs your approval. No installer is allowed to skip that, and that's a good thing.</p></details>
+</div></section>
+
+<footer><div class="wrap">Headroom: open-source headphone audio command center. VB-CABLE is © VB-Audio Software, donationware, downloaded from vb-audio.com during setup.</div></footer>
+
+<script>
+const c=document.getElementById('waves'),g=c.getContext('2d');let mx=-999,my=-999;
+addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+function draw(t){const W=c.width=c.offsetWidth,H=c.height=c.offsetHeight;g.clearRect(0,0,W,H);
+ for(let l=0;l<14;l++){const y0=H*(l+1)/15;g.beginPath();
+  for(let i=0;i<=120;i++){const x=W*i/120,near=Math.exp(-((x-mx)**2+(y0-my)**2)/(2*150*150)),amp=(6+28*near)*(.6+.4*Math.sin(t/1600+l));
+   const y=y0+amp*Math.sin(x/W*9+t/700+l*.7)*Math.sin(x/W*Math.PI);i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.strokeStyle=`rgba(255,255,255,${.05+.08*(.5+.5*Math.sin(t/1200+l*.5))})`;g.lineWidth=1.2;g.stroke()}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

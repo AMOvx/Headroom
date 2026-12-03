@@ -1,0 +1,9 @@
+bin/
+obj/
+build/
+dist/
+__pycache__/
+*.pyc
+models/.cache/
+.vs/
+*.user
